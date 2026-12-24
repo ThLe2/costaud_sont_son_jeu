@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Costaud sur « sont » ou « son »</title>
+<meta name="claude:search" content="Module d'orthographe jouable : cinq phrases à reconnaître, un texte à compléter, puis un escape game en quatre salles avec un super-héros de bande dessinée. Le score final est donné sur 20.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito+Sans:wght@400;700;900&display=swap">
+<style>:root{color-scheme:light;--sun:#ffd02e;--red:#d9241c;--bg:#fff;--ink:#15120f;--soft:#fff0b8;--card:#fff;--edge:#15120f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 "Nunito Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.02em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,50px)}h2{font-size:clamp(26px,4vw,32px)}h2:focus{outline:0}
+p{margin:.55em 0;max-width:68ch}svg{display:block;max-width:100%}
+main{max-width:1120px;margin:auto;padding:clamp(18px,3vw,36px) max(3vw,16px)}
+#steps{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:12px 0 0;padding:0;font-weight:700}
+#steps li{padding:2px 0;border-bottom:5px solid transparent;opacity:.6}#steps li.on{border-color:var(--red);opacity:1}#steps li.ok{opacity:1}
+.box{background:var(--card);border:4px solid #15120f;border-radius:16px;margin-top:18px;overflow:hidden}
+.hud{display:flex;flex-wrap:wrap;gap:6px 22px;background:#15120f;color:#fff;padding:10px 18px;font-weight:700}.hud b{font-variant-numeric:tabular-nums}.hud span:last-child{margin-left:auto}.hud[hidden]{display:none}
+.play{display:grid;grid-template-columns:260px minmax(0,1fr)}
+#coach{background:#8fd3ff;display:flex;flex-direction:column;justify-content:flex-end}
+#coach p{margin:14px 14px 0;background:#fff;border:3px solid #15120f;border-radius:14px;padding:8px 12px;font-weight:700;font-size:16px}
+#room{padding:24px;min-height:480px}
+button,input{font:inherit;min-height:46px;border-radius:10px;border:3px solid var(--edge);background:#fff;color:var(--ink);padding:6px 16px}
+button{cursor:pointer;font-weight:700}button.go{background:var(--sun)}
+button:focus-visible,input:focus-visible{outline:4px solid #2468e0;outline-offset:2px}
+.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:14px 0}.msgs.une{grid-template-columns:minmax(0,1fr)}
+.msgs button{text-align:left;font-weight:400}.msgs button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:700}
+.msgs button.juste{background:#d5f2d0;font-weight:700}.msgs button.faux{background:#ffd9d2;text-decoration:line-through}
+.bad{box-shadow:0 0 0 4px #e8862a}
+.mail{background:var(--soft);border-radius:12px;padding:14px 18px;margin:14px 0;line-height:3.1}.mail p{margin:0}.mail button{min-height:44px;padding:2px 14px;min-width:76px}
+.lasers{display:flex;height:56px;margin:14px 0;background:#15120f;border-radius:10px;padding:0 14px;justify-content:space-between}
+.lasers i{width:5px;background:#ff4438;box-shadow:0 0 10px #ff4438}.lasers i.off{opacity:.12;box-shadow:none}
+.big{font-size:22px;font-weight:700;margin:14px 0}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.say{font-weight:700;min-height:1.6em}#fix{width:100%}
+[hidden]{display:none!important}.nw{white-space:nowrap}button.noir{background:#15120f;color:#fff}
+.tuile{display:inline-grid;place-items:center;flex:none;width:42px;height:46px;border:3px solid #15120f;border-radius:9px;background:#fff;color:#15120f;font:400 28px/1 Bangers,Impact,sans-serif}
+#codebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 18px;background:#fff;border-bottom:4px solid #15120f}#codebar>b{font:400 24px/1 Bangers,Impact,sans-serif;letter-spacing:.02em;margin-right:4px}
+#codebar span{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#5d564c}#codebar span:not(.ici,.ok) .tuile{border-style:dashed;border-color:#8b8478}#codebar .ici{color:var(--ink)}#codebar .ici .tuile{background:var(--sun);box-shadow:0 0 0 3px #15120f}#codebar .ok .tuile{background:#d5f2d0}
+.cle{display:flex;align-items:center;gap:14px;max-width:none;margin:14px 0;padding:12px 16px;background:var(--sun);border:3px solid #15120f;border-radius:12px}.cle span>b,.ordre{font:400 23px/1.15 Bangers,Impact,sans-serif;letter-spacing:.02em}
+.noter{margin:14px 0;padding:16px 20px;background:var(--sun);border:4px solid #15120f;border-radius:14px}.noter p{margin:.3em 0}.noter .ordre{font-size:28px}.noter>label{display:block;font-size:20px;font-weight:700}.noter .say{min-height:0}
+.chiffre{width:72px;height:76px;padding:0;text-align:center;font:400 46px/1 Bangers,Impact,sans-serif;border-width:4px}.chiffre.non{background:#ffd9d2;border-color:#b3170f}.noter .row{align-items:center}
+.porte{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end;margin:12px 0}.porte label{display:grid;gap:4px;font-weight:700;font-size:15px;justify-items:center}.porte button{min-height:76px}
+.regles{border:4px solid #15120f;border-radius:14px;background:var(--sun);padding:14px 20px;margin:14px 0}.regles p{margin:0}.regles ol{margin:8px 0 0;padding-left:1.4em}.regles li{margin:5px 0}.regles li::marker{font-weight:900}
+.mot{background:#fff;border:2px solid #15120f;border-radius:6px;padding:0 5px}
+.lasers:not(.laser){align-items:center;gap:8px;padding:0 12px}.lasers:not(.laser) i{flex:1;width:auto;height:32px;border-radius:5px;background:#4a443c;box-shadow:none;opacity:1}.lasers:not(.laser) i.off{background:var(--sun)}
+.lasers.planche i{height:16px}.lasers.planche i.off{background:#d99548}.lasers.lampe i{flex:none;width:28px;height:28px;border-radius:50%}.lasers.lampe i.off{box-shadow:0 0 12px #ffd02e}.lasers.wagon i{border-radius:9px 9px 2px 2px}.lasers.wagon i.off{background:#ff9d4a}.lasers.sas i.off{background:#7cc4ff}
+.indices{display:grid;gap:8px;margin-top:6px}.indices>button{text-align:left}.indices>button[aria-expanded=true]{background:var(--sun)}.lire{line-height:1.6;margin:0}.lire ul{margin:0;padding-left:1.2em}.piege{color:#b3170f}
+@media(max-width:700px){.play{grid-template-columns:minmax(0,1fr)}#coach{flex-direction:row;align-items:flex-end;height:170px;overflow:hidden}#coach p{align-self:center;flex:1;margin-right:0}#coach svg{width:150px;height:200px;align-self:flex-start}#room{padding:18px 16px}}
+@media(prefers-reduced-motion:no-preference){.hit{animation:h .3s}@keyframes h{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}}
+</style></head><body><main><h1 id="titre"></h1><ol id="steps"></ol>
+<div class="box"><div class="hud" id="hud" hidden><span>Temps <b id="time">00:00</b></span><span id="where"></span><span>Bonnes réponses <b id="pts"></b></span></div><div id="codebar" hidden></div><div class="play"><div id="coach"></div><div id="room" aria-live="polite"></div></div></div></main>
+<script>{
+/* Les héros des « Costaud » : dessins SVG, m = musculature de 0 à 1 */
+const K='#15120f';let uid=0;
+// Aplat de bande dessinée : lumière à gauche, ombre nette à droite
+const cel=(a,b,k=.64)=>{const id='g'+uid++;return[`<linearGradient id="${id}"><stop offset="${k}" stop-color="${a}"/><stop offset="${k}" stop-color="${b}"/></linearGradient>`,`url(#${id})`]};
+const limb=(x,y,r,X,Y,R,f)=>{const d=Math.hypot(X-x,Y-y),n=[-(Y-y)/d,(X-x)/d];return`<path fill="${f}" d="M${x+n[0]*r} ${y+n[1]*r}L${X+n[0]*R} ${Y+n[1]*R}A${R} ${R} 0 0 0 ${X-n[0]*R} ${Y-n[1]*R}L${x-n[0]*r} ${y-n[1]*r}A${r} ${r} 0 0 0 ${x+n[0]*r} ${y+n[1]*r}Z"/>`};
+const el=(x,y,a,b,f,rot=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" transform="rotate(${rot} ${x} ${y})"/>`;
+const HAIR={
+ quiff:h=>`<path fill="${h}" d="M121 62Q116 28 146 22Q184 10 184 34Q184 48 178 62Q172 46 150 46Q130 46 121 62Z"/>`,
+ crop:h=>`<path fill="${h}" d="M120 64Q116 26 150 24Q184 26 180 64Q174 44 150 43Q126 44 120 64Z"/>`,
+ mohawk:h=>`<path fill="${h}" d="M137 46L132 14L144 24L150 4L157 23L170 12L163 46Q150 38 137 46Z"/>`,
+ long:h=>`<path fill="${h}" d="M119 72Q110 24 150 22Q190 24 181 72Q176 46 158 42Q136 56 119 72Z"/>`,
+ bald:()=>'' ,
+ wild:h=>`<path fill="${h}" d="M120 66L98 62L112 48L96 32L118 34L116 12L136 26L150 6L163 26L184 12L182 34L204 32L188 48L202 62L180 66Q176 40 150 40Q124 40 120 66Z"/>`};
+const BACK={long:h=>`<path fill="${h}" d="M118 50Q92 96 108 142Q150 158 192 142Q208 96 182 50Z"/>`};
+function hero(o,m=1,pose=o.pose){ // m : de 0 (frêle) à 1 (costaud)
+ const defs=[],c=(a,b,k)=>{const[g,u]=cel(a,b,k);defs.push(g);return u};
+ const suit=c(...o.suit),skin=c(...o.skin),trim=c(...o.trim),cape=c(...o.cape),W=30+34*m,A=8+15*m,w=(o.fem?22:26)+(o.fem?6:12)*m,y=118;
+ let s='';const B=[];
+ if(!o.coat)B.push(`<path fill="${cape}" d="M${150-W*.7} 108Q${70-20*m} 230 ${62-14*m} 330Q105 312 150 332Q195 312 ${238+14*m} 330Q${230+20*m} 230 ${150+W*.7} 108Z"/>`);
+ if(BACK[o.hair])B.push(BACK[o.hair](o.hc));
+ // jambes
+ for(const d of[-1,1])B.push(limb(150+d*13,232,13+7*m,150+d*27,292,9+4*m,suit),limb(150+d*27,294,10+4*m,150+d*31,336,9+3*m,trim),`<path fill="${trim}" d="M${150+d*20} 334h${d*30}q${d*6} 14 ${d*2} 16h${-d*34}Z"/>`);
+ // torse en V, abdos, ceinture
+ B.push(`<path fill="${suit}" d="M${150-W} ${y-6}Q150 ${y-26} ${150+W} ${y-6}Q${150+W} ${y+45} ${150+w} 226H${150-w}Q${150-W} ${y+45} ${150-W} ${y-6}Z"/>`);
+ if(o.coat)B.push(`<path fill="#fff" d="M${150-W-4} ${y-8}L${150-8} ${y-14}L${150-14} 300H${150-w-20}Z"/><path fill="#d8d3da" d="M${150+W+4} ${y-8}L${150+8} ${y-14}L${150+14} 300H${150+w+20}Z"/>`);
+ else{B.push(`<g fill="none" stroke-width="3" opacity="${.25+.6*m}"><path d="M${150-W*.8} ${y+34}Q${150-W*.35} ${y+54} 150 ${y+40}Q${150+W*.35} ${y+54} ${150+W*.8} ${y+34}"/><path d="M150 ${y+42}V218M${150-w*.55} ${y+66}H${150+w*.55}M${150-w*.5} ${y+86}H${150+w*.5}"/></g>`);
+  B.push(`<path fill="${trim}" d="M${150-w-2} 216H${150+w+2}V234H${150-w-2}Z"/><rect x="138" y="213" width="24" height="24" rx="5" fill="#ffd02e"/>`);
+  B.push(`<path fill="${o.shield||'#fff'}" d="M124 ${y-2}H176L170 ${y+22}L150 ${y+38}L130 ${y+22}Z"/><text x="150" y="${y+21}" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="${o.mark.length>2?18:25}" fill="${K}" stroke="none">${o.mark}</text>`)}
+ // bras
+ const arm=d=>{const S=[150+d*W,y+6],p=pose[d<0?0:1];let E,H;
+  if(p=='flex'){E=[S[0]+d*(34+8*m),y+22];H=[E[0]-d*4,y-34]}
+  else if(p=='hips'){E=[S[0]+d*(26+8*m),y+62];H=[150+d*(w+10),y+100]}
+  else if(p=='up'){E=[S[0]+d*(20+6*m),y-24];H=[S[0]+d*(12+4*m),y-86]}
+  else{E=[S[0]+d*(20+4*m),y+48];H=[S[0]+d*(48+6*m),y+20]}
+  const f=o.bare?skin:suit,mx=(S[0]+E[0])/2,my=(S[1]+E[1])/2,r=Math.atan2(E[1]-S[1],E[0]-S[0])*57.3;
+  B.push(limb(...S,A*.8,...E,A*.62,f),el(mx,my-(p=='flex'?A*.45:0),A*1.15+4*m,A*.95,f,r),limb(...E,A*.72,...H,A*.5+3,trim),el(...S,A*1.12+3,A*1.05+3,f),
+   `<circle cx="${H[0]}" cy="${H[1]}" r="${10+4*m}" fill="${o.glove?trim:skin}"/><path fill="none" stroke-width="2.5" d="M${H[0]-5} ${H[1]-5}v8M${H[0]+1} ${H[1]-6}v9M${H[0]+6} ${H[1]-4}v7"/>`)};
+ arm(-1);arm(1);
+ // tête
+ const j=o.fem?0:5*m;
+ B.push(limb(150,104,9+6*m,150,86,9+5*m,skin),`<path fill="${skin}" d="M121 56Q121 28 150 28Q179 28 179 56L${175+j} 82Q${166+j} 98 150 100Q${134-j} 98 ${125-j} 82Z"/>`);
+ if(o.beard)B.push(`<path fill="${o.hc}" d="M121 66L128 76Q150 68 172 76L179 66L${177+j} 86Q168 112 150 114Q132 112 ${123-j} 86Z"/>`);
+ B.push(HAIR[o.hair](o.hc));
+ if(o.coat)B.push(`<circle cx="137" cy="64" r="12" fill="#b9f08c"/><circle cx="163" cy="64" r="12" fill="#b9f08c"/><circle cx="138" cy="65" r="4" fill="${K}"/><circle cx="162" cy="65" r="4" fill="${K}"/><path fill="${o.hc}" d="M150 80Q138 74 126 86Q140 90 150 84Q160 90 174 86Q162 74 150 80Z"/><path fill="none" d="M140 92Q150 98 160 90"/>`);
+ else B.push(`<path fill="${o.mask}" d="M119 56Q150 50 181 56L178 72Q164 78 150 68Q136 78 122 72Z"/><path fill="#fff" stroke-width="2" d="M128 63L143 66Q136 73 129 69ZM172 63L157 66Q164 73 171 69Z"/>`,`<path fill="#fff" stroke-width="2.5" d="M138 ${o.beard?84:82}Q150 ${o.beard?88:86} 163 80Q160 94 149 93Q140 92 138 ${o.beard?84:82}Z"/>`);
+ s=B.join('');return`<g stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><defs>${defs.join('')}</defs>${s}</g>`}
+const T={
+ avoir:{n:'Major Avoir',mark:'A',suit:['#2468e0','#1746a4'],trim:['#e5342b','#a81f18'],cape:['#e5342b','#a81f18'],skin:['#f2b98d','#d18e62'],hair:'quiff',hc:'#2b1b14',mask:'#e5342b',pose:['flex','flex'],glove:1,q:'Si « avait » passe, ça passe !',d:'Il soulève un verbe et le repose à l\'imparfait. Si la phrase tient avec « avait » ou « avaient », c\'est le verbe avoir.',mod:'« a » ou « à », « on » ou « ont »',bg:'#8fd3ff'},
+ etre:{n:"Titane Être",mark:'Ê',fem:1,suit:['#8a2fc0','#611d8c'],trim:['#ffb11b','#d18600'],cape:['#ffb11b','#d18600'],skin:['#8d5a3b','#6b4029'],hair:'long',hc:'#1d1210',mask:'#ffb11b',pose:['hips','flex'],bare:1,q:'« Était » ou rien !',d:'Elle bloque les portes à mains nues jusqu\'à ce que la phrase passe avec « était » ou « étaient ».',mod:'« et » ou « est », « sont » ou « son »',bg:'#ffc7dd'},
+ prendre:{n:'Prendor',mark:'-ER',suit:['#f07818','#bd5408'],trim:['#3a3f4a','#22262e'],cape:['#3a3f4a','#22262e'],skin:['#f5cba6','#d9a072'],hair:'bald',hc:'#b5441b',beard:1,mask:'#3a3f4a',pose:['hips','hips'],bare:1,q:'Pris, prendre, prenez : je prends tout !',d:'Il remplace n\'importe quel verbe par « prendre » et l\'oreille entend tout de suite la bonne terminaison.',mod:'« -é », « -er » ou « -ez »',bg:'#ffe08a'},
+ poss:{n:'Possessia',mark:'SES',fem:1,suit:['#0d9c94','#066a65'],trim:['#fff','#cfd6dc'],cape:['#f2476a','#b8254a'],skin:['#e9b48a','#c48858'],hair:'mohawk',hc:'#f2476a',mask:'#f2476a',pose:['up','hips'],glove:1,q:'À qui c\'est ? Combien ?',d:'Elle rend chaque chose à son propriétaire. « Ses » appartient, « ces » montre, « leurs » prend un S quand il y en a plusieurs.',mod:'« ses » ou « ces », « leur » ou « leurs »',bg:'#b8f0dc'},
+ demo:{n:'Démonstrator',mark:'CE',suit:['#d8241c','#9c130d'],trim:['#ffd02e','#d39b00'],cape:['#1f2f7a','#131e52'],skin:['#5f3b28','#43281a'],hair:'crop',hc:'#120c0a',mask:'#ffd02e',pose:['flex','point'],glove:1,q:'Si je peux le montrer du doigt, c\'est un C !',d:'Son index géant désigne « cela ». S\'il n\'y a rien à montrer et que le verbe est pronominal, il laisse la place au S.',mod:'« c\'est » ou « s\'est », « se », « ce » ou « ceux »',bg:'#c9d4ff'},
+ caco:{n:'Docteur Cacographe',mark:'',coat:1,suit:['#5a7d2a','#3c571a'],trim:['#4b3a5e','#33263f'],cape:['#000','#000'],skin:['#d9d0b0','#b3a984'],hair:'wild',hc:'#9a5fd0',mask:'#000',pose:['up','hips'],q:'Ont ne m\'attrapera jamais !',d:'Trop maigre pour porter un dictionnaire, il vole les lettres des messages clients et les enferme derrière des codes.',mod:'L\'adversaire des neuf modules',bg:'#d9c2ee'}};
+const pic=(k,m=1,v='20 -14 260 372')=>`<svg viewBox="${v}" role="img" aria-label="${T[k].n}">${hero(T[k],m)}</svg>`;
+
+/* Écrit par ecrire_modules.py : modifier les textes là-bas. */
+const M={
+ "module": "sont_son",
+ "titre": "Costaud sur « sont » ou « son »",
+ "heros": "etre",
+ "mots": [
+  "sont",
+  "son"
+ ],
+ "prefixe": "",
+ "regle": "Essayez « étaient » : si la phrase tient, écrivez « sont ». Essayez « mon » : si elle tient, écrivez « son ».",
+ "coach": {
+  "texte": "Pensez à « étaient » !",
+  "jeu": "Cacographe a coupé le son de la radio, et mes forces avec. On rebranche ?"
+ },
+ "quiz": [
+  {
+   "c": [
+    "Les enfants son dans le jardin et Léo a pris son ballon.",
+    "Les enfants sont dans le jardin et Léo a pris son ballon.",
+    "Les enfants sont dans le jardin et Léo a pris sont ballon."
+   ],
+   "b": 1,
+   "e": "Les enfants étaient dans le jardin et j'ai pris mon ballon."
+  },
+  {
+   "c": [
+    "Sont chien et son chat sont adorables.",
+    "Son chien et son chat son adorables.",
+    "Son chien et son chat sont adorables."
+   ],
+   "b": 2,
+   "e": "Mon chien et mon chat étaient adorables."
+  },
+  {
+   "c": [
+    "Ils sont partis, mais Paul a oublié son sac.",
+    "Ils son partis, mais Paul a oublié son sac.",
+    "Ils sont partis, mais Paul a oublié sont sac."
+   ],
+   "b": 0,
+   "e": "Ils étaient partis, mais j'ai oublié mon sac."
+  },
+  {
+   "c": [
+    "Son-ils sûrs de leur choix ? C'est son avenir qui est en jeu.",
+    "Sont-ils sûrs de leur choix ? C'est son avenir qui est en jeu.",
+    "Sont-ils sûrs de leur choix ? C'est sont avenir qui est en jeu."
+   ],
+   "b": 1,
+   "x": "« Étaient-ils sûrs ? » donne « sont-ils ». « C'est mon avenir » donne « son avenir »."
+  },
+  {
+   "c": [
+    "Ses parents sont fiers de son parcours.",
+    "Ses parents son fiers de son parcours.",
+    "Ses parents sont fiers de sont parcours."
+   ],
+   "b": 0,
+   "e": "Mes parents étaient fiers de mon parcours."
+  }
+ ],
+ "texte": "Les joueurs [sont] sur le terrain. L'entraîneur analyse [son] équipe. [Son] plan est clair, et les supporters [sont] confiants. Les résultats [sont] enfin disponibles. Chaque candidat attend [son] tour pour les découvrir. [Son] anxiété est palpable, mais les professeurs [sont] là pour le rassurer.",
+ "jeu": {
+  "lieu": "la radio muette",
+  "entrer": "Entrer dans le studio",
+  "intro": "Cette nuit, le docteur Cacographe a débranché la radio de votre service client. Il a échangé les « sont » et les « son » dans tous les messages, et l'antenne est muette. Titane Être est enfermée dans la régie, et elle a perdu toute sa force.",
+  "salles": [
+   "Le hall de la radio",
+   "Le studio",
+   "Les câbles de la régie",
+   "Le micro"
+  ],
+  "obstacle": {
+   "forme": "lampe",
+   "mission": "choisissez le bon mot pour rebrancher chaque câble.",
+   "ok": "Câble rebranché !",
+   "question": "Combien de câbles avez-vous rebranchés avec « sont » ?"
+  },
+  "cartes": [
+   [
+    "Vos factures son prêtes.",
+    1
+   ],
+   [
+    "Le client a changé sont adresse.",
+    1
+   ],
+   [
+    "Nos bureaux sont ouverts.",
+    0
+   ],
+   [
+    "Elle a donné son accord.",
+    0
+   ],
+   [
+    "Les délais son respectés.",
+    1
+   ],
+   [
+    "Il attend sont remboursement.",
+    1
+   ],
+   [
+    "Où sont mes documents ?",
+    0
+   ],
+   [
+    "Les frais son offerts.",
+    1
+   ],
+   [
+    "Quel est son nom ?",
+    0
+   ]
+  ],
+  "mail": "Bonjour Madame Girard,<br>Vos deux chèques [sont] bien arrivés et ils [sont] encaissés. Votre conseiller a terminé [son] contrôle. Vos comptes [sont] à jour. Monsieur Vidal vous laisse [son] numéro direct. Nos services [sont] à votre disposition.",
+  "compteMail": "son",
+  "compteLaser": "sont",
+  "lasers": [
+   [
+    "Les lignes … occupées.",
+    "sont"
+   ],
+   [
+    "Elle a oublié … code.",
+    "son"
+   ],
+   [
+    "Qui … ces personnes ?",
+    "sont"
+   ],
+   [
+    "Vos papiers … en règle.",
+    "sont"
+   ],
+   [
+    "Chacun … tour.",
+    "son"
+   ],
+   [
+    "Ces offres … valables un mois.",
+    "sont"
+   ],
+   [
+    "Il a signé … contrat.",
+    "son"
+   ],
+   [
+    "Où … les clés ?",
+    "sont"
+   ],
+   [
+    "Les prix … affichés.",
+    "sont"
+   ]
+  ],
+  "faux": "Ses deux dossiers son complets et sont contrat est signé.",
+  "juste": "Ses deux dossiers sont complets et son contrat est signé.",
+  "corrections": 2,
+  "gagne": "Vous êtes officiellement costaud sur « sont » et « son ». La radio reprend, et Cacographe présente ses excuses à l'antenne."
+ }
+};
+
+/* Moteur commun aux neuf modules, pour le LMS : accueil, deux entraînements, escape game.
+   La page s'affiche dans une étape « lecture » du portail, qui sait déjà qui est connecté : elle ne demande et n'enregistre rien. */
+const $=i=>document.getElementById(i),J=M.jeu;
+const trous=t=>{const out=[];t.split(/\[(.+?)\]/).forEach((x,i)=>{if(i%2)out[out.length-1].push(x);else out.push([x])});return out};
+const maj=(w,modele)=>/^[A-ZÉÊ]/.test(modele)?w[0].toUpperCase()+w.slice(1):w,bas=w=>w.toLowerCase(),lab=w=>(M.prefixe||'')+w;
+const E2=trous(M.texte),R2=trous(J.mail),n2=E2.length-1,nm=R2.length-1;
+const compte=(l,w)=>l.filter(x=>x==w).length;
+const CODE=[J.cartes.filter(c=>c[1]).length,compte(R2.slice(0,nm).map(x=>bas(x[1])),J.compteMail),compte(J.lasers.map(x=>x[1]),J.compteLaser),J.corrections].join('');
+const MAX=J.cartes.length+nm+J.lasers.length+1; // points du premier essai
+const net=t=>t.trim().toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ').replace(/\s*\.$/,'');
+const fresh=()=>({v:'accueil',rev:0,ref:0,q:0,ch:-1,qp:0,d:['','','',''],faux:[],a:Array(n2).fill(''),es:0,ep:0,sec:0,pts:0,p1:[],a2:Array(nm).fill(''),i3:0,tried:{},say:'',bad:[],fix:J.faux});
+let S=fresh();
+const VUES=['accueil','quiz','texte','jeu','r1','n1','r2','n2','r3','n3','r4','n4','code','fin'],SALLE={r1:1,n1:1,r2:2,n2:2,r3:3,n3:3,r4:4,n4:4,code:5};
+const muscle=()=>({accueil:1,quiz:1,texte:1,jeu:.05,r1:.05,n1:.15,r2:.25,n2:.35,r3:.45,n3:.55,r4:.65,n4:.75,code:.85,fin:1})[S.v];
+const COACH={accueil:'On devient costaud ensemble ?',quiz:'Un seul bon choix par question. Échauffez-vous !',texte:'Deux essais. '+M.coach.texte,jeu:M.coach.jeu,r1:'Cherchez les intrus !',r2:'Case après case, on avance.',r3:'Une phrase à la fois.',r4:'Plus qu\'une phrase à redresser.',code:'Vos quatre chiffres ouvrent la porte !',fin:'Voilà ce que j\'appelle un costaud !'};
+for(const n of[1,2,3,4])COACH['n'+n]=n<4?'Salle réussie ! Comptez bien, ce chiffre servira à la fin.':'Le dernier chiffre, et la porte est à nous !';
+const clock=()=>String(S.sec/60|0).padStart(2,'0')+':'+String(S.sec%60).padStart(2,'0');
+const note=()=>Math.round(S.pts/MAX*20);
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const go=v=>{S.v=v;S.say='';S.bad=[];draw(1)};
+const first=(k,n)=>{if(!S.tried[k]){S.tried[k]=1;S.pts+=n}};
+const suivant=w=>M.mots[(M.mots.indexOf(w)+1)%M.mots.length];
+const BTN={
+ accueil(){go('quiz')},
+ rev(i){S.rev=S.rev==i?0:+i;draw()},
+ choix(i){if(S.ch<0){S.ch=+i;if(S.ch==M.quiz[S.q].b)S.qp++;draw();$('room').querySelector('.go').focus({preventScroll:true})}},
+ quiz(){S.ch=-1;S.q++;S.q<M.quiz.length?draw(1):go('texte')},
+ trou(i){if(S.es<2){S.a[i]=suivant(S.a[i]);S.bad=[];S.say='';draw()}},
+ texte(){if(S.es>=2)return go('jeu');if(S.a.includes('')){S.say='Complétez toutes les cases avant de vérifier.';return draw()}
+  S.bad=S.a.map((w,i)=>w!=bas(E2[i][1])?i:-1).filter(i=>i>=0);S.es++;S.ep=n2-S.bad.length;
+  if(!S.bad.length){S.es=2;S.say='Tout est juste. En route pour l\'évasion !'}
+  else if(S.es<2)S.say=`${S.bad.length} case${S.bad.length>1?'s':''} à revoir. Il vous reste un essai.`;
+  else{S.say='Voici la correction, avec les cases qui étaient à revoir entourées.';S.a=E2.slice(0,n2).map(x=>bas(x[1]))}draw()},
+ start(){Object.assign(S,{sec:0,pts:0,p1:[],a2:Array(nm).fill(''),i3:0,tried:{},d:['','','',''],faux:[],fix:J.faux,rev:0,ref:0});go('r1')},
+ pick(i){i=+i;S.p1=S.p1.includes(i)?S.p1.filter(x=>x!=i):[...S.p1,i];S.bad=[];S.say='';draw()},
+ v1(){S.bad=J.cartes.map((m,i)=>!!m[1]!=S.p1.includes(i)?i:-1).filter(i=>i>=0);first('r1',J.cartes.length-S.bad.length);if(!S.bad.length)return go('n1');S.sec+=10;S.say=`${S.bad.length} message${S.bad.length>1?'s':''} à revoir. Dix secondes perdues.`;draw(0,1)},
+ slot(i){S.a2[i]=suivant(S.a2[i]);S.bad=[];S.say='';draw()},
+ v2(){if(S.a2.includes('')){S.say='Complétez toutes les cases avant de valider.';return draw()}S.bad=S.a2.map((w,i)=>w!=bas(R2[i][1])?i:-1).filter(i=>i>=0);first('r2',nm-S.bad.length);if(!S.bad.length)return go('n2');S.sec+=10;S.say='Reprenez les cases entourées. Dix secondes perdues.';draw(0,1)},
+ cut(w){const k='l'+S.i3,ok=w==J.lasers[S.i3][1];first(k,ok?1:0);if(ok){S.i3++;S.say=J.obstacle.ok;if(S.i3==J.lasers.length)return go('n3')}else{S.sec+=10;S.say='Alarme ! '+M.regle}draw(0,!ok)},
+ v4(){const ok=net(S.fix)==net(J.juste);first('r4',ok?1:0);if(ok)return go('n4');S.sec+=10;S.say=`Pas encore. ${J.corrections} mots sont à corriger, sans toucher au reste.`;draw(0,1)},
+ noter(n){if(!/\d/.test(S.d[n-1])){S.say='Tapez un chiffre dans la case jaune.';draw();return $('d'+n).focus({preventScroll:true})}go(+n<4?'r'+(+n+1):'code')},
+ v5(){if(S.d.includes('')){S.say='Il faut quatre chiffres.';return draw()}S.faux=S.d.map((x,i)=>x!=CODE[i]?i:-1).filter(i=>i>=0);if(!S.faux.length)return go('fin');S.sec+=10;const f=S.faux.map(i=>i+1).join(', ').replace(/, (\d)$/,' et $1');S.rev=S.faux[0]+1;S.say=`Code refusé : à recompter, salle${S.faux.length>1?'s':''} ${f}. Nous avons rouvert la salle ${S.rev} ci-dessous.`;draw(0,1)},
+ tip(){S.sec+=15;S.say=M.regle;draw()}};
+const btn=(a,t,c='',v='')=>`<button type="button" data-a="${a}" data-v="${v}" class="${c}">${t}</button>`;
+const foot=a=>`<p class="say">${S.say}</p><div class="row">${a?btn(a,'Valider','go'):''}${btn('tip','Astuce de super costaud (+15 s)')}</div>`;
+const colle=(a,b)=>M.prefixe?a.replace(/\S*$/,w=>`<span class="nw">${w}${b}</span>`):a+b;
+const cases=(L,n,rep,act)=>`<div class="mail"><p>${L.map((m,i)=>i<n?colle(m[0],btn(act,rep[i]?maj(rep[i],m[1]):'…',S.bad.includes(i)?'bad':'',i)):m[0]).join('')}</p></div>`;
+const h=t=>`<h2 tabindex="-1">${t}</h2>`,M2=M.mots.map(w=>`« ${lab(w)} »`).join(', ').replace(/, ([^,]*)$/,' ou $1');
+// Ce qu'il faut compter dans chaque salle, et la salle telle qu'elle a été résolue
+const INDICES=[
+ ['Combien de messages étaient piégés ?',()=>`<ul>${J.cartes.map((c,i)=>`<li>${c[1]?`<b class="piege">${c[0]}</b> (piégé)`:c[0]}</li>`).join('')}</ul>`],
+ [`Combien de fois avez-vous placé « ${lab(J.compteMail)} » ?`,()=>`<p>${R2.map((m,i)=>i<nm?m[0]+`<b class="mot">${m[1]}</b>`:m[0]).join('')}</p>`],
+ [J.obstacle.question,()=>`<ul>${J.lasers.map(l=>`<li>${l[0].replace('…',`<b class="mot">${/^…/.test(l[0])?maj(l[1],'A'):l[1]}</b>`)}</li>`).join('')}</ul>`],
+ ['Combien de mots avez-vous corrigés ?',()=>`<p>Avant : ${J.faux}<br>Après : ${J.juste}</p>`]];
+const ORD=['1er','2e','3e','4e'];
+const cle=n=>`<p class="cle"><b class="tuile">?</b><span><b>${ORD[n-1]} chiffre du code</b><br>${INDICES[n-1][0].replace(/étaient/,'sont').replace(/avez-vous placé/,'placez-vous').replace(/avez-vous (?!corrigés)/,'aurez-vous ').replace(/avez-vous corrigés/,'corrigez-vous')} Vous le noterez juste après.</span></p>`;
+const note1=n=>h('Salle ouverte !')+`<div class="noter"><p class="ordre">${ORD[n-1]} chiffre du code</p><label for="d${n}">${INDICES[n-1][0]}</label><div class="row"><input class="chiffre" id="d${n}" inputmode="numeric" maxlength="1" autocomplete="off" value="${S.d[n-1]}">${btn('noter','Noter ce chiffre et continuer','noir',n)}</div><p class="say">${S.say}</p></div><p><b>Comptez ici :</b></p><div class="mail lire">${INDICES[n-1][1]()}</div>`;
+const VUE={
+accueil:()=>h('Bienvenue dans l\'équipe')+`<p>Deux échauffements, puis une évasion : quatre salles et un code secret vous séparent de la sortie.</p><p>Ce jeu sert à s'entraîner. Il ne compte pas dans votre note.</p><div class="row">${btn('accueil','Commencer','go')}</div>`,
+quiz:()=>{const q=M.quiz[S.q],f=S.ch>=0;return h('Reconnaître la phrase correcte')+`<p>Question ${S.q+1} sur ${M.quiz.length}. Une seule phrase est bien orthographiée.</p><div class="msgs une">${q.c.map((t,i)=>btn('choix',t,f?(i==q.b?'juste':i==S.ch?'faux':''):'',i)).join('')}</div>${f?`<p class="say">${S.ch==q.b?'Bien vu !':'Pas cette fois.'} ${q.x||`La preuve par le remplacement : « ${q.e.replace(/\.$/,'')} ».`}</p><div class="row">${btn('quiz',S.q+1<M.quiz.length?'Question suivante':'Passer au texte','go')}</div>`:''}`},
+texte:()=>h('Compléter le texte')+`<p>Touchez chaque case pour choisir ${M2}. Vous avez deux essais.</p>${cases(E2,n2,S.a,'trou')}<p class="say">${S.say}</p><div class="row">${btn('texte',S.es>=2?'Partir pour l\'évasion':'Vérifier mes réponses','go')}</div>`,
+jeu:()=>h('Escape game : '+J.lieu)+`<p>${J.intro}</p><div class="regles"><p class="ordre">Comment trouver le code de sortie</p><ol><li><b>Réussissez la mission</b> de chaque salle. Il y a quatre salles.</li><li><b>Comptez</b> ce que l'encadré jaune demande : cela donne un chiffre.</li><li><b>Notez ce chiffre.</b> Il reste affiché en haut de l'écran.</li><li><b>Ouvrez la porte finale</b> avec vos quatre chiffres, dans l'ordre des salles.</li></ol></div><p>Une erreur coûte 10 secondes, jamais la partie.</p><div class="row">${btn('start',J.entrer,'go')}</div>`,
+r1:()=>h(J.salles[0])+`<p><b>Votre mission :</b> des messages piégés se sont glissés parmi les vrais. Sélectionnez tous ceux qui contiennent une faute.</p>${cle(1)}<div class="msgs">${J.cartes.map((m,i)=>`<button type="button" data-a="pick" data-v="${i}" aria-pressed="${S.p1.includes(i)}" class="${S.bad.includes(i)?'bad':''}">${m[0]}</button>`).join('')}</div>${foot('v1')}`,
+r2:()=>h(J.salles[1])+`<p><b>Votre mission :</b> complétez cette réponse client. Touchez chaque case pour choisir ${M2}.</p>${cle(2)}${cases(R2,nm,S.a2,'slot')}${foot('v2')}`,
+r3:()=>h(J.salles[2])+`<p><b>Votre mission :</b> ${J.obstacle.mission}</p>${cle(3)}<div class="lasers ${J.obstacle.forme}" role="img" aria-label="${S.i3} sur ${J.lasers.length}">${J.lasers.map((_,i)=>`<i class="${i<S.i3?'off':''}"></i>`).join('')}</div><p class="big">${J.lasers[S.i3][0]}</p><div class="row">${M.mots.map(w=>btn('cut',lab(w),'go',w)).join('')}</div>${foot()}`,
+r4:()=>h(J.salles[3])+`<p><b>Votre mission :</b> corrigez la dernière phrase piégée par Cacographe, directement dans la case.</p>${cle(4)}<label for="fix"><b>Phrase à redresser</b></label><input id="fix" autocomplete="off" spellcheck="false" value="${esc(S.fix)}">${foot('v4')}`,
+n1:()=>note1(1),n2:()=>note1(2),n3:()=>note1(3),n4:()=>note1(4),
+code:()=>h('La porte finale')+`<div class="noter"><p class="ordre">Votre code de sortie</p><p>Voici les quatre chiffres que vous avez notés. Vérifiez-les, puis ouvrez la porte.</p><div class="porte">${S.d.map((x,i)=>`<label>Salle ${i+1}<input class="chiffre${S.faux.includes(i)?' non':''}" id="d${i+1}" inputmode="numeric" maxlength="1" autocomplete="off" value="${x}"></label>`).join('')}${btn('v5','Ouvrir la porte','noir')}</div><p class="say">${S.say}</p></div><p>Un doute ? Rouvrez une salle pour recompter, puis corrigez le chiffre au-dessus.</p><div class="indices">${INDICES.map((x,i)=>`<button type="button" data-a="rev" data-v="${i+1}" aria-expanded="${S.rev==i+1}">Salle ${i+1} : ${x[0]}</button>${S.rev==i+1?`<div class="mail lire">${x[1]()}</div>`:''}`).join('')}</div>`,
+fin:()=>h('Évasion réussie !')+`<p class="big">${note()} / 20 en ${clock()}</p><p>${note()>=16?J.gagne:'Vous êtes sorti, et c\'est l\'essentiel. Rejouez pour gagner en muscle : seules les premières réponses rapportent des points.'}</p><p><b>Le réflexe à garder.</b> ${M.regle}</p><p>À l'entraînement : ${S.qp} sur ${M.quiz.length} aux phrases, ${S.ep} sur ${n2} au texte.</p><p>Revenez au parcours et validez l'étape pour continuer.</p><div class="row">${btn('start','Rejouer l\'évasion','go')}</div>`};
+const nb=n=>{const w=document.createTreeWalker(n,4);while(w.nextNode()){const t=w.currentNode;if(!/SCRIPT|STYLE/.test(t.parentNode.nodeName))t.data=t.data.replace(/« /g,'«\u00a0').replace(/ (?=[»?!:])/g,'\u00a0')}};
+const PH=[['Phrases',['accueil','quiz']],['Texte',['texte']],['Escape game',VUES.slice(3)]];
+// Bandeau toujours visible : les chiffres déjà notés, et celui que l'on cherche
+const bandeau=()=>{const n=SALLE[S.v],b=$('codebar');b.hidden=!n||n>4;if(!b.hidden)b.innerHTML='<b>Code de sortie</b>'+S.d.map((x,i)=>`<span class="${i==n-1?'ici':x&&i<n?'ok':''}"><b class="tuile">${i<n-1||S.v[0]=='n'&&i==n-1?x||'?':i==n-1?'?':''}</b>Salle ${i+1}</span>`).join('')};
+function draw(f,choc){const r=$('room'),a=document.activeElement,k=a?.dataset?.a&&[a.dataset.a,a.dataset.v],pos=VUES.indexOf(S.v);
+ $('steps').innerHTML=PH.map(([t,v])=>`<li class="${v.includes(S.v)?'on':VUES.indexOf(v.at(-1))<pos?'ok':''}"${v.includes(S.v)?' aria-current="step"':''}>${t}</li>`).join('');
+ bandeau();$('hud').hidden=!SALLE[S.v]&&S.v!='fin';$('time').textContent=clock();$('where').textContent=S.v=='fin'?'Libre !':S.v=='code'?'Porte finale':`Salle ${SALLE[S.v]} sur 4`;$('pts').textContent=S.pts+' / '+MAX;
+ $('coach').style.background=T[M.heros].bg;$('coach').innerHTML=`<p>${COACH[S.v]}</p>`+pic(M.heros,muscle(),'0 -14 300 372');r.innerHTML=VUE[S.v]();nb(r);nb($('coach'));
+ r.classList.remove('hit');if(choc){void r.offsetWidth;r.classList.add('hit')}
+ if(f){if(pos>3)scrollTo(0,$('hud').getBoundingClientRect().top+scrollY-8);r.querySelector('h2').focus({preventScroll:true})}else if(k)r.querySelector(`[data-a="${k[0]}"][data-v="${k[1]}"]`)?.focus({preventScroll:true})}
+$('room').onclick=e=>{const b=e.target.closest('button');if(b)BTN[b.dataset.a](b.dataset.v)};
+$('room').onkeydown=e=>{if(e.key!='Enter')return;const n=/^d(\d)$/.exec(e.target.id);if(e.target.id=='fix')BTN.v4();else if(n)S.v=='code'?BTN.v5():BTN.noter(n[1])};
+$('room').oninput=e=>{if(e.target.id=='fix')S.fix=e.target.value;const n=/^d(\d)$/.exec(e.target.id);if(n){S.d[n[1]-1]=e.target.value=e.target.value.replace(/\D/g,'');bandeau()}};
+setInterval(()=>{if(SALLE[S.v]&&!document.hidden){S.sec++;$('time').textContent=clock()}},1000);
+$('titre').textContent=M.titre;nb(document.querySelector('main'));
+{const boot=d=>{if(d&&d.a2)S=d;draw()},H=window.claude?.hot;H?.snapshot?.(()=>S);H?.ready?H.ready(boot):boot(H?.data)}
+
+}</script></body></html>
